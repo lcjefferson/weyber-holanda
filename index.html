@@ -364,9 +364,9 @@
             <a class="wh-link" href="https://wa.me/5585991125587?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Weyber%20Holanda." target="_blank" rel="noopener">Agendar avaliação</a>
           </div>
         </div>
-        <div class="wh-authority__visuals" aria-label="Fotos do Dr. Weyber Holanda">
-          <figure class="wh-authority__shot wh-authority__shot--main">
-            <img src="img/portfolio/IMG_2351.jpg" alt="Dr. Weyber Holanda — cirurgião-dentista e referência em estética" width="1200" height="1500" loading="lazy">
+        <div class="wh-authority__visuals" aria-label="Fotos do Dr. Weyber Holanda em atendimento">
+          <figure class="wh-authority__shot">
+            <img src="img/atendimento-clinico.jpg" alt="Dr. Weyber Holanda atendendo um paciente" width="1080" height="1350" loading="lazy">
           </figure>
           <figure class="wh-authority__shot">
             <img src="img/portfolio/IMG_2702.jpg" alt="Dr. Weyber Holanda em atendimento clínico na Holanda Clinic" width="1200" height="1500" loading="lazy">
@@ -1152,8 +1152,6 @@
 .wh-authority__shot img { transition: transform .9s ease; }
 .wh-authority__shot:hover img { transform: scale(1.05); }
 @media (min-width: 961px) {
-  .wh-authority__visuals { min-height: 500px; padding-bottom: 2rem; }
-  .wh-authority__shot:last-child { translate: 0 2rem; border-color: rgba(201,168,106,.45); }
 }
 
 /* chamada após os resultados */
@@ -1162,6 +1160,12 @@
 
 /* crédito */
 .wh-foot p.wh-foot__credit { margin-top: 1.6rem; margin-bottom: 0; padding-top: 1.2rem; border-top: 1px solid var(--wh-line); text-align: center; font-size: .8rem; }
+
+/* fotos clínicas */
+.wh .wh-authority__visuals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; min-height: 0; }
+.wh .wh-authority__shot { aspect-ratio: 4 / 5; min-height: 0; border-color: rgba(201,168,106,.45); }
+.wh .wh-authority__shot img { min-height: 0; }
+@media (max-width: 560px) { .wh .wh-authority__visuals { grid-template-columns: 1fr; } }
 
 /* encerramento */
 .wh-close { position: relative; overflow: hidden; background: radial-gradient(700px 340px at 50% 110%, rgba(201,168,106,.22), transparent 70%), var(--wh-bg); }
