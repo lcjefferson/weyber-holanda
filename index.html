@@ -65,6 +65,38 @@
       </div>
     </div>
 
+    <section class="wh-video" id="wh-video">
+      <div class="wh-shell wh-video__grid">
+        <div class="wh-video__copy">
+          <p class="wh-kicker wh-kicker--gold">Em vídeo</p>
+          <h2>Sorrisos novos, <em>em movimento.</em></h2>
+          <p>Acompanhe de perto transformações assinadas pelo Dr. Weyber.</p>
+          <a class="wh-btn wh-btn--gold" href="https://wa.me/5585991125587?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20no%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Weyber%20Holanda." target="_blank" rel="noopener">Agendar minha avaliação</a>
+        </div>
+        <div class="wh-video__media">
+        <div class="wh-video__list">
+          <figure class="wh-video__frame">
+            <video src="video/transformacao.mp4" poster="video/transformacao-capa.jpg" width="720" height="1280" preload="none" playsinline controls aria-label="Vídeo 1: transformação de um sorriso pelo Dr. Weyber Holanda"></video>
+            <button class="wh-video__play" type="button" hidden><span aria-hidden="true">&#9654;</span><span class="wh-sr">Assistir ao vídeo 1</span></button>
+          </figure>
+          <figure class="wh-video__frame">
+            <video src="video/transformacao-2.mp4" poster="video/transformacao-2-capa.jpg" width="720" height="1280" preload="none" playsinline controls aria-label="Vídeo 2: transformação de um sorriso pelo Dr. Weyber Holanda"></video>
+            <button class="wh-video__play" type="button" hidden><span aria-hidden="true">&#9654;</span><span class="wh-sr">Assistir ao vídeo 2</span></button>
+          </figure>
+          <figure class="wh-video__frame">
+            <video src="video/transformacao-3.mp4" poster="video/transformacao-3-capa.jpg" width="720" height="1280" preload="none" playsinline controls aria-label="Vídeo 3: relato de um paciente do Dr. Weyber Holanda"></video>
+            <button class="wh-video__play" type="button" hidden><span aria-hidden="true">&#9654;</span><span class="wh-sr">Assistir ao vídeo 3</span></button>
+          </figure>
+        </div>
+          <div class="wh-video__nav" hidden>
+            <button class="wh-carousel__btn" type="button" data-wh-video-prev aria-label="Vídeo anterior"><span aria-hidden="true">&#8592;</span></button>
+            <span class="wh-video__count" aria-live="polite"></span>
+            <button class="wh-carousel__btn" type="button" data-wh-video-next aria-label="Próximo vídeo"><span aria-hidden="true">&#8594;</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="wh-results" id="wh-resultados">
       <div class="wh-shell">
         <header class="wh-head wh-head--light wh-head--tight">
@@ -1006,6 +1038,30 @@
 .wh [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .8s ease var(--wh-d, 0s), transform .8s cubic-bezier(.2,.7,.2,1) var(--wh-d, 0s); }
 .wh [data-reveal].is-in { opacity: 1; transform: none; }
 
+/* vídeo */
+.wh-video { padding: clamp(3.5rem, 7vw, 6rem) 0; background: radial-gradient(700px 420px at 80% 50%, rgba(201,168,106,.12), transparent 65%), var(--wh-panel); border-bottom: 1px solid var(--wh-line); }
+.wh-video__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+.wh-video__copy { text-align: center; }
+.wh-video__media { min-width: 0; }
+.wh-video__list { display: flex; justify-content: center; gap: 1.1rem; }
+.wh-video__list.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.wh-video__nav { display: flex; align-items: center; justify-content: center; gap: 1.2rem; margin-top: 1.1rem; }
+.wh-video__nav[hidden] { display: none; }
+.wh-video__count { font-size: .75rem; letter-spacing: .18em; color: var(--wh-muted); }
+.wh-video__copy p:not(.wh-kicker) { margin: 1rem auto 1.6rem; max-width: 34rem; color: var(--wh-muted); }
+.wh-video__copy h2 em { color: var(--wh-gold-2); }
+.wh-video__frame { position: relative; margin: 0; flex: 1 1 0; min-width: 0; max-width: 330px; border: 1px solid rgba(201,168,106,.45); background: #000; line-height: 0; box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); }
+.wh-video__frame video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.wh-video__play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; padding: 0; cursor: pointer; background: rgba(0,0,0,.18); }
+.wh-video__play[hidden] { display: none; }
+.wh-video__play span[aria-hidden] { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; padding-left: .25rem; border-radius: 50%; font-size: 1.3rem; line-height: 1; color: #1c1408; background: linear-gradient(135deg, #d4b87a, #b89355); transition: transform .25s ease; }
+.wh-video__play:hover span[aria-hidden] { transform: scale(1.1); }
+@media (max-width: 760px) {
+  .wh-video__list { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+  .wh-video__frame { flex: 0 0 78%; max-width: 340px; scroll-snap-align: start; }
+  .wh-video__copy .wh-btn { width: 100%; }
+}
+
 /* antes e depois */
 .wh-compare .wh-cmp { width: 100%; border: 1px solid var(--wh-line); transition: border-color .3s ease, box-shadow .3s ease; }
 .wh-compare .wh-cmp:hover { border-color: rgba(201,168,106,.6); box-shadow: 0 22px 50px -24px rgba(201,168,106,.45); }
@@ -1206,12 +1262,83 @@
         setTimeout(function () { el.removeAttribute("data-reveal"); }, 1400);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
-    each(".wh-head, .wh-compare .wh-shot, .wh-results__pitch, .wh-insta, .wh-pills li, .wh-authority__copy, .wh-authority__visuals, .wh-vip__bar, .wh-visit__card, .wh-close__inner", function (el) {
+    each(".wh-video__copy, .wh-video__media, .wh-head, .wh-compare .wh-shot, .wh-results__pitch, .wh-insta, .wh-pills li, .wh-authority__copy, .wh-authority__visuals, .wh-vip__bar, .wh-visit__card, .wh-close__inner", function (el) {
       var i = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.style.setProperty("--wh-d", (el.matches(".wh-shot, li") ? (i % 3) * 0.09 : 0) + "s");
       el.setAttribute("data-reveal", "");
       revealer.observe(el);
     });
+  }
+
+  /* vídeos: botão grande para começar, um por vez, pausa ao sair da tela */
+  var videos = Array.prototype.slice.call(root.querySelectorAll(".wh-video video"));
+  videos.forEach(function (video) {
+    var playBtn = video.parentNode.querySelector(".wh-video__play");
+    if (!playBtn) return;
+    video.controls = false;
+    playBtn.hidden = false;
+    playBtn.addEventListener("click", function () { video.play(); video.focus(); });
+    video.addEventListener("play", function () {
+      playBtn.hidden = true;
+      video.controls = true;
+      videos.forEach(function (other) { if (other !== video) other.pause(); });
+    });
+    if (hasIO) {
+      new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting && !video.paused) video.pause();
+      }, { threshold: 0.25 }).observe(video);
+    }
+  });
+
+  /* setas e arraste quando os vídeos não cabem lado a lado */
+  var list = root.querySelector(".wh-video__list");
+  var videoNav = root.querySelector(".wh-video__nav");
+  if (list && videoNav) {
+    var vPrev = videoNav.querySelector("[data-wh-video-prev]");
+    var vNext = videoNav.querySelector("[data-wh-video-next]");
+    var vCount = videoNav.querySelector(".wh-video__count");
+    var vIndex = 0;
+    var videoState = function () {
+      var max = list.scrollWidth - list.clientWidth;
+      videoNav.hidden = max <= 2;
+      vIndex = max > 0 ? Math.round(list.scrollLeft / max * (videos.length - 1)) : 0;
+      vPrev.disabled = vIndex === 0;
+      vNext.disabled = vIndex === videos.length - 1;
+      vCount.textContent = (vIndex + 1) + " / " + videos.length;
+    };
+    var goTo = function (i) {
+      var frame = list.children[Math.max(0, Math.min(videos.length - 1, i))];
+      videos.forEach(function (v) { v.pause(); });
+      list.scrollTo({ left: frame.offsetLeft - list.children[0].offsetLeft, behavior: reduce ? "auto" : "smooth" });
+    };
+    vPrev.addEventListener("click", function () { goTo(vIndex - 1); });
+    vNext.addEventListener("click", function () { goTo(vIndex + 1); });
+    list.addEventListener("scroll", videoState, { passive: true });
+    window.addEventListener("resize", videoState);
+    videoState();
+
+    var dragX = null, dragged = false;
+    list.addEventListener("pointerdown", function (e) {
+      dragged = false;
+      /* com o vídeo tocando, o arraste fica com os controles dele */
+      if (e.pointerType !== "mouse" || e.button !== 0 || (e.target.tagName === "VIDEO" && e.target.controls)) return;
+      e.preventDefault();
+      dragX = e.clientX;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (dragX !== null && Math.abs(e.clientX - dragX) > 8) { dragged = true; list.classList.add("is-dragging"); }
+    });
+    window.addEventListener("pointerup", function (e) {
+      if (dragX === null) return;
+      var dx = e.clientX - dragX;
+      dragX = null;
+      list.classList.remove("is-dragging");
+      if (dragged) goTo(vIndex + (dx < 0 ? 1 : -1));
+    });
+    /* um arraste não deve iniciar o vídeo */
+    list.addEventListener("click", function (e) {
+      if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+    }, true);
   }
 
   /* antes e depois */
