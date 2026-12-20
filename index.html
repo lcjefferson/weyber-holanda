@@ -6,6 +6,13 @@
 -->
 <html lang="pt-BR">
 <head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KR4V6C4');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dr. Weyber Holanda · Lentes em resina e laminados em Fortaleza</title>
@@ -47,6 +54,10 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body style="margin:0;background:#070605;">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KR4V6C4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- INÍCIO EMBED -->
 <!-- Novas fotos em img/portfolio/: no WordPress, envie à Mídia e troque "img/portfolio/" por https://holandaclinic.com.br/wp-content/uploads/AAAA/MM/ -->
@@ -1546,6 +1557,13 @@
      CliqueInstagram e VideoPlay = eventos personalizados */
   function pixel(kind, name, data) {
     if (typeof window.fbq === "function") window.fbq(kind, name, data);
+    /* o mesmo clique no Tag Manager: wh_contact, wh_lead, wh_findlocation... */
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "wh_" + name.toLowerCase(),
+      wh_origem: data.content_name,
+      wh_categoria: data.content_category || ""
+    });
   }
   function origin(el) {
     if (el.closest(".wh-float")) return "botao-flutuante";
