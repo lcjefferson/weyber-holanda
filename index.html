@@ -27,6 +27,24 @@
   <meta name="twitter:description" content="Transformando histórias através de sorrisos. Veja antes e depois reais e agende sua avaliação.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/lcjefferson/weyber-holanda/main/img/compartilhar.jpg">
   <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4098257730315067');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=4098257730315067&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body style="margin:0;background:#070605;">
 
@@ -1521,6 +1539,46 @@
       box.addEventListener("close", function () { document.documentElement.style.overflow = ""; });
     }
   }
+  /* Meta Pixel: eventos de conversão dos botões (o código base está no <head>)
+     Contact      = WhatsApp para agendar avaliação
+     Lead         = WhatsApp sobre o curso Filosofia VIP
+     FindLocation = "Como chegar"
+     CliqueInstagram e VideoPlay = eventos personalizados */
+  function pixel(kind, name, data) {
+    if (typeof window.fbq === "function") window.fbq(kind, name, data);
+  }
+  function origin(el) {
+    if (el.closest(".wh-float")) return "botao-flutuante";
+    if (el.closest(".wh-nav")) return "menu";
+    if (el.closest(".wh-foot")) return "rodape";
+    if (el.closest(".wh-close")) return "encerramento";
+    var section = el.closest("section[id]");
+    return section ? section.id.replace("wh-", "") : "pagina";
+  }
+  root.addEventListener("click", function (e) {
+    var link = e.target.closest("a[href]");
+    if (!link) return;
+    var href = link.getAttribute("href");
+    var data = { content_name: origin(link) };
+    if (href.indexOf("wa.me/") > -1) {
+      if (href.indexOf("Filosofia") > -1) {
+        data.content_category = "curso";
+        pixel("track", "Lead", data);
+      } else {
+        data.content_category = "avaliacao";
+        pixel("track", "Contact", data);
+      }
+    } else if (href.indexOf("google.com/maps") > -1) {
+      pixel("track", "FindLocation", data);
+    } else if (href.indexOf("instagram.com/weyberholanda") > -1 || href.indexOf("instagram.com/holandaclinic") > -1) {
+      pixel("trackCustom", "CliqueInstagram", data);
+    }
+  });
+  videos.forEach(function (video, i) {
+    video.addEventListener("play", function () {
+      pixel("trackCustom", "VideoPlay", { content_name: "video-" + (i + 1) });
+    }, { once: true });
+  });
 })();
 </script>
 <!-- FIM EMBED -->
